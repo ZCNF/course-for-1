@@ -28,10 +28,15 @@ public interface TicketMapper extends BaseMapper<Ticket> {
                 <if test='userId != null'>
                     AND t.user_id = #{userId}
                 </if>
+                <if test='keyword != null and keyword != ""'>
+                    AND (t.title LIKE CONCAT('%', #{keyword}, '%')
+                         OR t.ticket_no LIKE CONCAT('%', #{keyword}, '%')
+                         OR t.description LIKE CONCAT('%', #{keyword}, '%'))
+                </if>
             </where>
             order by t.create_time desc
             </script>
             """)
-    public Page<TicketVo>  pageTicketVo(Page<TicketVo> page, @Param("userId") Long userId);
+    public Page<TicketVo>  pageTicketVo(Page<TicketVo> page, @Param("userId") Long userId, @Param("keyword") String keyword);
 
 }

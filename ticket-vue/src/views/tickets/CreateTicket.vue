@@ -80,14 +80,16 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <div class="ticket-create">
-    <el-card>
+  <div class="create-page">
+    <el-card shadow="never" class="create-card">
       <template #header>
-        <span>创建工单</span>
+        <div class="card-header">
+          <span><el-icon><Plus /></el-icon> 创建工单</span>
+        </div>
       </template>
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="max-width: 700px;">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" class="create-form">
         <el-form-item label="关联订单" prop="ordersId">
-          <el-select v-model="form.ordersId"  placeholder="请选择关联订单" filterable style="width: 100%;">
+          <el-select v-model="form.ordersId" placeholder="请选择关联订单" filterable style="width: 100%;">
             <el-option v-for="item in orderData" :key="item.id" :value="item.id" :label="`${item.orderNo} - ${item.productName} (¥${item.totalAmount})`" />
           </el-select>
         </el-form-item>
@@ -96,15 +98,15 @@ const handleSubmit = async () => {
         </el-form-item>
         <el-form-item label="问题分类" prop="category">
           <el-select v-model="form.category" placeholder="留空将由AI自动识别" clearable style="width: 100%;">
-            <el-option  v-for="c in categoryOptions" :key="c.value" :label="c.label" :value="c.value"/>
+            <el-option v-for="c in categoryOptions" :key="c.value" :label="c.label" :value="c.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="问题描述" prop="description">
           <el-input v-model="form.description" type="textarea" :rows="6" placeholder="请详细描述您遇到的问题..." maxlength="2000" show-word-limit />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="loading" @click="handleSubmit">提交工单</el-button>
-          <el-button @click="$router.back()">取消</el-button>
+          <el-button type="primary" :loading="loading" @click="handleSubmit" size="large">提交工单</el-button>
+          <el-button @click="$router.back()" size="large">取消</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -112,7 +114,23 @@ const handleSubmit = async () => {
 </template>
 
 <style scoped>
-.ticket-create {
+.create-page {
   max-width: 800px;
+  margin: 0 auto;
+}
+.create-card {
+  border-radius: 12px;
+}
+.card-header {
+  font-weight: 600;
+  font-size: 15px;
+  color: #303133;
+}
+.card-header .el-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.create-form {
+  max-width: 660px;
 }
 </style>

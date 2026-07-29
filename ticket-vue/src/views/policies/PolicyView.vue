@@ -1,10 +1,12 @@
 <template>
-  <div>
-    <el-card>
+  <div class="policy-page">
+    <el-card shadow="never" class="policy-card">
       <template #header>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span>售后策略管理</span>
-          <el-button type="primary" @click="showDialog(null)">添加策略</el-button>
+        <div class="card-header">
+          <span><el-icon><Setting /></el-icon> 售后策略管理</span>
+          <el-button type="primary" @click="showDialog(null)">
+            <el-icon><Plus /></el-icon> 添加策略
+          </el-button>
         </div>
       </template>
       <el-table :data="policyData.records" style="width: 100%" stripe>
@@ -37,14 +39,16 @@
           </template>
         </el-table-column>
       </el-table>
-      <el-pagination
-        @current-change="fetchPolicies"
-        :current-page="policyData.current"
-        :page-size="policyData.size"
-        :total="policyData.total"
-        layout="total, prev, pager, next"
-        style="margin-top: 16px;"
-      />
+      <div class="pagination-wrapper">
+        <el-pagination
+          background
+          @current-change="fetchPolicies"
+          :current-page="policyData.current"
+          :page-size="policyData.size"
+          :total="policyData.total"
+          layout="total, prev, pager, next, jumper"
+        />
+      </div>
     </el-card>
 
     <!-- 编辑对话框 -->
@@ -178,3 +182,30 @@ const handleDelete = async (id: number) => {
 
 onMounted(() => fetchPolicies())
 </script>
+
+<style scoped>
+.policy-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.policy-card {
+  border-radius: 12px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #303133;
+}
+.card-header .el-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+</style>

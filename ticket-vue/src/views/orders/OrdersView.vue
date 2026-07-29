@@ -1,45 +1,50 @@
 <template>
-  <div>
-    <el-card>
+  <div class="orders-page">
+    <el-card shadow="never" class="orders-card">
       <template #header>
-        <span>订单管理</span>
+        <div class="card-header">
+          <span><el-icon><ShoppingCart /></el-icon> 订单管理</span>
+          <el-tag type="info" effect="plain" size="small">共 {{ orderData.total }} 条</el-tag>
+        </div>
       </template>
       <el-table :data="orderData.records" style="width: 100%" stripe>
-        <el-table-column prop="orderNo" label="订单编号" width="140" />
-        <el-table-column prop="productName" label="商品名称" min-width="180" />
-        <el-table-column prop="quantity" label="数量" width="60" />
+        <el-table-column prop="orderNo" label="订单编号" width="150" />
+        <el-table-column prop="productName" label="商品名称" min-width="180" show-overflow-tooltip />
+        <el-table-column prop="quantity" label="数量" width="60" align="center" />
         <el-table-column label="单价" width="100">
           <template #default="{row}">¥{{ row.unitPrice }}</template>
         </el-table-column>
-        <el-table-column label="总金额" width="100">
-          <template #default="{row}">¥{{ row.totalAmount }}</template>
+        <el-table-column label="总金额" width="110">
+          <template #default="{row}"><span style="font-weight:600;color:#e6a23c;">¥{{ row.totalAmount }}</span></template>
         </el-table-column>
         <el-table-column prop="orderStatus" label="订单状态" width="100">
           <template #default="{row}">
-            <el-tag :type="orderStatusType(row.orderStatus)" size="small">{{ orderStatusName(row.orderStatus) }}</el-tag>
+            <el-tag :type="orderStatusType(row.orderStatus)" size="small" effect="dark">{{ orderStatusName(row.orderStatus) }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="logisticsStatus" label="物流状态" width="100">
           <template #default="{row}">
-            <el-tag size="small">{{ logisticsStatusName(row.logisticsStatus) }}</el-tag>
+            <el-tag size="small" effect="plain">{{ logisticsStatusName(row.logisticsStatus) }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="username" label="用户" width="100" />
         <el-table-column prop="orderTime" label="下单时间" width="180" />
-        <el-table-column label="操作" width="100" fixed="right">
+        <el-table-column label="操作" width="110" fixed="right">
           <template #default="{row}">
-            <el-button link type="primary" size="small" @click="goCreateTicket(row.id)">创建工单</el-button>
+            <el-button type="primary" size="small" @click="goCreateTicket(row.id)">创建工单</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <el-pagination
-        @current-change="fetchOrders"
-        :current-page="orderData.current"
-        :page-size="orderData.size"
-        :total="orderData.total"
-        layout="total, prev, pager, next"
-        style="margin-top: 16px;"
-      />
+      <div class="pagination-wrapper">
+        <el-pagination
+          background
+          @current-change="fetchOrders"
+          :current-page="orderData.current"
+          :page-size="orderData.size"
+          :total="orderData.total"
+          layout="total, prev, pager, next, jumper"
+        />
+      </div>
     </el-card>
   </div>
 </template>
@@ -96,3 +101,30 @@ const fetchOrders = async (current: number = 1) => {
 
 onMounted(() => fetchOrders())
 </script>
+
+<style scoped>
+.orders-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.orders-card {
+  border-radius: 12px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #303133;
+}
+.card-header .el-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.pagination-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+</style>

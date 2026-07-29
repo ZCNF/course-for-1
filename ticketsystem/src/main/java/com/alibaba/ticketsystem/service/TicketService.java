@@ -116,7 +116,7 @@ public class TicketService {
      * 如果登录用户角色是USER，则只能看到自己的工单信息
      * 如果登录用户角色是AGENT  ADMIN ，则能看到全部的工单信息
      */
-    public Page<TicketVo> pageTickets(int current, int size){
+    public Page<TicketVo> pageTickets(int current, int size, String keyword){
         Long userId = StpUtil.getLoginIdAsLong();
         SysUser user = sysUserMapper.selectById(userId);
         if(user == null){
@@ -127,7 +127,7 @@ public class TicketService {
             userId = null;
         }
         Page<TicketVo> page = new Page<>(current, size);
-        Page<TicketVo> pt = ticketMapper.pageTicketVo(page, userId);
+        Page<TicketVo> pt = ticketMapper.pageTicketVo(page, userId, keyword);
         return pt;
     }
 

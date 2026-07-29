@@ -31,12 +31,14 @@ public class TicketController {
     /*
     *工单分页列表查询
     * http://localhost:8080/tickets?current=1&size=10
+    * 支持 keyword 关键词搜索（按工单标题、编号、描述模糊匹配）
      */
     @SaCheckPermission("ticket:query") //判断该接口是否有查询权限
     @GetMapping("/tickets")
     public R<?> pageTickets(@RequestParam(value = "current", defaultValue = "1", required = false) Integer current,
-                            @RequestParam(value = "size",defaultValue = "10", required = false) Integer size){
-        Page<TicketVo> pt = ticketService.pageTickets(current,size);
+                            @RequestParam(value = "size",defaultValue = "10", required = false) Integer size,
+                            @RequestParam(value = "keyword", defaultValue = "", required = false) String keyword){
+        Page<TicketVo> pt = ticketService.pageTickets(current, size, keyword);
         return R.success("工单分页列表查询成功", pt);
     }
 
